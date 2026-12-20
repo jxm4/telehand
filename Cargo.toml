@@ -11,7 +11,7 @@ categories = ["hardware-support"]
 publish = false
 
 [dependencies]
-windows = { version = "0.62.2", features = [
+windows = { version = "0.101.0", features = [
   "Devices_Bluetooth", "Devices_Enumeration", "Media_Audio", "Media_Control", "Devices_Bluetooth_GenericAttributeProfile", "Devices_Radios",
   "Foundation", "Foundation_Collections", "Security_Cryptography", "Storage_Streams",
   "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Cryptography", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory",
