@@ -1,0 +1,36 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected, and the steps if you know them.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Telehand version
+      placeholder: 0.4.4
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and its system
+      placeholder: iPad Air, iPadOS 26
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: PC's Bluetooth adapter
+      description: Device Manager > Bluetooth
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of %LOCALAPPDATA%\Telehand\telehand.log. It holds device names, but never what you type.
+      render: text

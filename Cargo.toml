@@ -1,0 +1,38 @@
+[package]
+name = "telehand"
+version = "0.4.4"
+edition = "2021"
+description = "Use this PC's mouse and keyboard on an iPad, iPhone, Mac or another PC over Bluetooth"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/jxm4/telehand"
+keywords = ["bluetooth", "kvm", "keyboard", "mouse", "windows"]
+categories = ["hardware-support"]
+publish = false
+
+[dependencies]
+windows = { version = "0.62.2", features = [
+  "Devices_Bluetooth", "Devices_Enumeration", "Media_Audio", "Media_Control", "Devices_Bluetooth_GenericAttributeProfile", "Devices_Radios",
+  "Foundation", "Foundation_Collections", "Security_Cryptography", "Storage_Streams",
+  "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Cryptography", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory",
+  "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_WinRT", "Win32_System_WindowsProgramming",
+  "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+windows-future = "0.3.2"
+serde_json = "1"
+
+[build-dependencies]
+embed-resource = "3"
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+# A crash ends the process at once, which also removes the input hooks and hands input back to Windows.
+panic = "abort"
+strip = true
