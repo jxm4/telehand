@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      libraries:
+        patterns: ["*"]
+    ignore:
+      # New versions of these change their API, so they are updated by hand.
+      - dependency-name: "windows*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

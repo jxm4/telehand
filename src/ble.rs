@@ -629,4 +629,27 @@ mod tests {
             println!("  after letting go {:?}", show());
         }
     }
+
+    /// Records reply times for a while, to see whether slow spells hit one device or the whole radio.
+    #[test]
+    #[ignore = "takes minutes"]
+    fn record() {
+        let query = BluetoothLEDevice::GetDeviceSelectorFromConnectionStatus(BluetoothConnectionStatus::Connected).unwrap();
+        let list: Vec<(String, String)> = wait(DeviceInformation::FindAllAsyncAqsFilter(&query).unwrap(), SLOW).unwrap().into_iter()
+            .map(|i| (i.Id().unwrap().to_string(), i.Name().unwrap().to_string())).collect();
+        let threads: Vec<_> = list.into_iter().map(|(id, name)| std::thread::spawn(move || {
+            unsafe { let _ = RoInitialize(RO_INIT_MULTITHREADED); }
+            let keyboard = name.contains("KW100");
+            let mut open = HashMap::new();
+            let start = Instant::now();
+            while start.elapsed() < Duration::from_secs(360) {
+                let r = ask_name(&id, &mut open);
+                if r.is_none() { open.remove(&id); }
+                let t = unsafe { windows::Win32::System::SystemInformation::GetLocalTime() };
+                println!("REC,{:02}:{:02}:{:02}.{:03},{name},{}", t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, r.map_or(-1, |r| r.1.as_millis() as i64));
+                std::thread::sleep(Duration::from_millis(if keyboard { 200 } else { 1000 }));
+            }
+        })).collect();
+        for t in threads { t.join().unwrap(); }
+    }
 }
